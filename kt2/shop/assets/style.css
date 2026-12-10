@@ -1,0 +1,195 @@
+body {
+    background-color: #f5f7fa;
+    color: #212529;
+}
+
+.product-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+.product-img {
+    height: 110px;
+    object-fit: contain;
+    background-color: #ffffff;
+    padding: 8px;
+    width: 100%;
+    transition: transform 0.25s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.06);
+}
+
+.cart-thumb {
+    width: 48px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.price-text {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+.total-amount {
+    color: #dc3545;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeSlideUp 0.35s ease-out both;
+}
+
+.btn {
+    transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+@keyframes badgePulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+.cart-badge-animate {
+    animation: badgePulse 0.45s ease;
+}
+
+.cart-row {
+    transition: background-color 0.2s ease;
+}
+
+.cart-row:hover {
+    background-color: #f8fbff;
+}
+
+@keyframes successPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #198754;
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: successPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.order-item-row {
+    opacity: 0;
+    transform: translateX(-8px);
+    animation: orderRowSlide 0.3s ease-out forwards;
+    transition: background-color 0.2s ease;
+}
+
+.order-item-row:hover {
+    background-color: #f4f9f6;
+}
+
+@keyframes orderRowSlide {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.order-success-card {
+    border-top: 4px solid #198754 !important;
+    transition: box-shadow 0.25s ease;
+}
+
+.order-success-card:hover {
+    box-shadow: 0 0.75rem 1.5rem rgba(25, 135, 84, 0.12) !important;
+}
+
+.customer-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.customer-input:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.22rem rgba(25, 135, 84, 0.2);
+}
+
+@keyframes inputShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.input-shake {
+    animation: inputShake 0.35s ease;
+    border-color: #dc3545 !important;
+}
+
+.checkout-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.checkout-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0.4rem 0.9rem rgba(25, 135, 84, 0.28);
+}
+
+.checkout-btn:not(:disabled)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+    transition: left 0.55s ease;
+}
+
+.checkout-btn:not(:disabled):hover::after {
+    left: 140%;
+}
